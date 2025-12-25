@@ -1,0 +1,7 @@
+/* Add this to your CSS file */
+.invalid-feedback-error {
+    color: red;
+    font-size: 12px;
+    margin-top: 0.25rem;
+    display: block; /* Ensure it's visible */
+}

@@ -1,0 +1,314 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+html,
+body {
+  height: 100vh !important;
+  margin: 0 !important;
+  overflow-y: hidden !important;
+  font-family: "Inter" !important;
+}
+
+* {
+  box-sizing: border-box !important;
+}
+
+.auth_bg {
+  background-image: url("../assets/images/auth_images/auth_bg.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  min-height: 100vh !important;
+  background-color: #170645 !important;
+}
+
+.new_logo {
+  width: 180px !important;
+}
+
+@media (width: 768px) {
+  .new_logo {
+    width: 180px !important;
+  }
+
+  .scrollable-section-auth {
+    overflow-y: scroll !important;
+    height: 100vh !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .new_logo {
+    width: 190px !important;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 1000px) {
+  .scrollable-section-auth {
+    overflow-y: scroll !important;
+    height: 100vh !important;
+  }
+}
+
+.logo {
+  width: 150px !important;
+}
+
+@media (min-width: 768px) {
+  .logo {
+    width: 150px !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .logo {
+    width: 160px !important;
+  }
+}
+
+/* Buttons */
+.btn-custom {
+  padding: 10px 20px;
+  background-color: #06103b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-custom-outline {
+  padding: 8px 15px;
+  border: 1px solid #06103b !important;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px !important;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: #fff;
+}
+.btn-custom-outline:hover {
+  padding: 8px 15px;
+  border: 1px solid #06103b !important;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px !important;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: #fff;
+}
+
+.btn-custom:hover {
+  background-color: #20004a !important;
+  color: white !important;
+}
+.btn-custom-cancel {
+  padding: 10px 0;
+  width: 120px;
+  background-color: #b41f1f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-custom-cancel:hover {
+  background-color: #b41f1f !important;
+}
+/* Divider */
+.divider {
+  display: flex !important;
+  align-items: center !important;
+  text-align: center !important;
+  margin: 20px 0 !important;
+}
+
+.divider::before,
+.divider::after {
+  content: "" !important;
+  flex: 1 !important;
+  border-bottom: 1px solid #ddd !important;
+}
+
+.divider:not(:empty)::before {
+  margin-right: 0.5em !important;
+}
+
+.divider:not(:empty)::after {
+  margin-left: 0.5em !important;
+}
+
+/* Input Styles */
+input::placeholder {
+  font-size: 15px !important;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"] {
+  font-size: 15px !important;
+  border: 1px solid #dee2e6 !important;
+  /* background-color: #fff !important; */
+  /* border: 1px solid #170645 !important; */
+  /* background-color: #fff; */
+  border-radius: 10px;
+  /* padding: 10px !important; */
+}
+
+span.input-group-text {
+  font-size: 15px !important;
+  border: 1px solid #dee2e6 !important;
+}
+
+/* Footer */
+.footer {
+  width: 100% !important;
+  text-align: center !important;
+  position: relative !important;
+  bottom: 0 !important;
+}
+
+.footer a {
+  color: #170645 !important;
+  font-size: 14px !important;
+}
+
+.footer a:hover {
+  text-decoration: underline !important;
+}
+
+.divider-vertical {
+  display: inline-block !important;
+  width: 1px !important;
+  height: 20px !important;
+  background-color: #ccc !important;
+  vertical-align: middle !important;
+}
+
+/* Input Field Styling */
+input[type="password"] {
+  font-size: 15px !important;
+  /* border: 1px solid #170645 !important; */
+  border-right: none !important;
+  border-radius: 10px;
+  background-color: #fffefe;
+  /* padding: 12px 15px; */
+}
+
+/* Input Group Text (Eye Icon) Styling */
+.input-group-text {
+  background-color: #fff;
+  /* border: 1px solid #170645; */
+  border-radius: 0 10px 10px 0;
+  cursor: pointer;
+  padding: 0 15px;
+}
+
+.input-group-text i {
+  font-size: 18px;
+  color: #170645;
+}
+
+.input-group-text:hover {
+  /* background-color: #f1f1f1; */
+}
+
+/* On Focus Effect */
+input:focus {
+  border-color: #20004a;
+  box-shadow: none !important;
+  /* box-shadow: 0 0 4px #20004a; */
+  outline: none;
+}
+
+/* checkbox */
+
+.form-group {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.form-group input {
+  padding: 0;
+  height: initial;
+  width: initial;
+  margin-bottom: 0;
+  display: none;
+  cursor: pointer;
+}
+
+.form-group label {
+  position: relative;
+  cursor: pointer;
+}
+
+.form-group label:before {
+  content: "";
+  -webkit-appearance: none;
+  background-color: transparent;
+  border: 2px solid #20004a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05),
+    inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
+  padding: 7px;
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+  cursor: pointer;
+  margin-right: 5px;
+  border-radius: 3px;
+}
+
+.form-group input:checked + label:after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 6px;
+  height: 10px;
+  /* background-color: #20004a; */
+  border: solid #20004a;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Modal Styles */
+.modal-content {
+  border-radius: 10px !important;
+}
+
+.modal-header,
+.modal-footer {
+  border: none !important;
+}
+
+.modal-title {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+.modal-body {
+  font-size: 16px !important;
+}
+
+.modal-footer .btn {
+  padding: 10px 20px !important;
+  border-radius: 7px !important;
+}
+
+/* processing  motion spinner */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}

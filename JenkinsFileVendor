@@ -1,0 +1,100 @@
+pipeline {
+    agent any
+
+    environment {
+        FRONTEND_DIR = '/home/ubuntu/Skillorea_Frontend_Vendorsports'
+        FRONTEND_SERVICE_NAME = 'Skillorea_Frontend_Vendorsports'
+        SONARQUBE_URL = 'http://13.232.44.70:9000'
+        SONARQUBE_CREDENTIALS = 'sonar' // Jenkins credential ID
+    }
+
+    stages {
+        stage('Checkout Code') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                timeout(time: 10, unit: 'MINUTES') {
+                    script {
+                        withSonarQubeEnv('SonarQube') {
+                            withCredentials([string(credentialsId: SONARQUBE_CREDENTIALS, variable: 'SONAR_TOKEN')]) {
+                                sh """
+                                    sonar-scanner \
+                                        -Dsonar.projectKey=Skillorea_Frontend_Vendorsports \
+                                        -Dsonar.host.url=${SONARQUBE_URL} \
+                                        -Dsonar.token=$SONAR_TOKEN \
+                                        -Dsonar.sourceEncoding=UTF-8
+                                """
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Wait for Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: false
+                }
+            }
+        }
+
+        stage('Deploy to Target Server') {
+            steps {
+                script {
+                    def branch = env.BRANCH_NAME ?: env.GIT_BRANCH?.replaceFirst(/^origin\//, '')
+                    if (!branch || branch == 'null') {
+                        branch = sh(script: "git rev-parse --abbrev-ref HEAD", returnStdout: true).trim()
+                    }
+
+                    echo "🔍 Detected Git branch: ${branch}"
+
+                    def ip = ""
+                    if (branch == "test-server") {
+                        ip = "3.108.177.149"
+                    } else if (branch == "demo-server") {
+                        ip = "13.127.52.33"
+                    } else {
+                        error("❌ Unknown branch: ${branch}. Cannot determine target IP.")
+                    }
+
+                    echo "🌐 Deploying branch '${branch}' to server IP: ${ip}"
+                    def targetServer = "ubuntu@${ip}"
+                    deployToServer(targetServer)
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo '✅ Frontend Deployed Successfully!'
+        }
+        failure {
+            echo '❌ Deployment Failed. Please check the logs for details.'
+        }
+    }
+}
+
+// Function to deploy to a specific server
+def deployToServer(targetServer) {
+    sh """
+    echo "📦 Copying files to ${targetServer}:${FRONTEND_DIR}..."
+    scp -r ./* ${targetServer}:${FRONTEND_DIR}/
+
+    echo "🚀 Deploying on remote server..."
+    ssh ${targetServer} << EOF
+        set -e
+        cd ${FRONTEND_DIR}
+        rm -rf node_modules package-lock.json
+        npm install express --legacy-peer-deps
+        npm install --legacy-peer-deps
+        npm run build
+        pm2 restart ${FRONTEND_SERVICE_NAME} || pm2 start server.js --name "${FRONTEND_SERVICE_NAME}"
+EOF
+    """
+}
